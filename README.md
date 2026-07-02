@@ -6,12 +6,12 @@
 
 Check log sampling plans for rare-error loss and missing audit streams. It solves review drift by turning plain-text plans into deterministic CI-friendly findings.
 
-## Input Contract 47
+## Input Contract
 
 Accepts log sampling config. The reader supports plain text, JSON, JSONL, and CSV so the
 tool can fit into scripts, CI jobs, and review exports.
 
-## CLI Walkthrough 47
+## CLI Walkthrough
 
 ```bash
 python -m pip install -e ".[dev]"
@@ -20,7 +20,7 @@ log-sampling-check examples/sample.txt --json --fail-on medium
 python -m log_sampling_check --help
 ```
 
-## Rule Surface 47
+## Rule Surface
 
 | Rule | Severity | Meaning |
 |---|---:|---|
@@ -28,7 +28,7 @@ python -m log_sampling_check --help
 | `missing-audit` | medium | audit stream missing |
 | `low-sample` | low | sample rate is low |
 
-## Validation Notes 47
+## Validation Notes
 
 ```bash
 ruff check .
