@@ -1,0 +1,1 @@
+sample_rate 1% audit none rare_errors lost
