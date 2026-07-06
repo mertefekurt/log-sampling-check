@@ -1,36 +1,33 @@
 # Log Sampling Check
 
+| Detail | Value |
+| --- | --- |
+| Area | developer tool |
+| Entry | `log-sampling-check` |
+| Input | plain text |
+| Output | terminal findings, optional JSON |
+
 ![Log Sampling Check cover](assets/readme-cover.svg)
 
-Check log sampling plans for rare-error loss and missing audit streams.
+## Use it when
 
-## The rule file is the product
+Log Sampling Check is meant for quick pull-request checks around developer tooling. It favors explicit rules over a bulky dashboard.
 
-- `rare-errors-lost` (high): rare errors may be dropped. Fix: always keep error classes.
-- `missing-audit` (medium): audit stream missing. Fix: retain audit logs separately.
-- `low-sample` (low): sample rate is low. Fix: verify debugging needs.
+## Signal route
 
-Everything else in the repo exists to feed records into those checks and render the answer in a way a person can act on.
+![Workflow diagram](assets/readme-diagram.svg)
 
-## Shell session
+## Checks in plain language
+
+- `rare-errors-lost` - rare errors may be dropped (high); always keep error classes.
+- `missing-audit` - audit stream missing (medium); retain audit logs separately.
+- `low-sample` - sample rate is low (low); verify debugging needs.
+
+## Run the sample
 
 ```bash
 git clone https://github.com/mertefekurt/log-sampling-check.git
 cd log-sampling-check
-python -m venv .venv
-source .venv/bin/activate
 python -m pip install -e ".[dev]"
 log-sampling-check examples/sample.txt
-log-sampling-check examples/sample.txt --json
-```
-
-## Repository shape
-
-```text
-.github/        CI workflow
-examples/       sample inputs
-src/            package source
-tests/          test coverage
-.gitignore      project file
-pyproject.toml  package metadata
 ```
