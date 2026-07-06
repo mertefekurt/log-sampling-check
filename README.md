@@ -1,48 +1,46 @@
-# log-sampling-check
+# Log Sampling Check
 
-> Check log sampling plans for rare-error loss and missing audit streams.
+<p align="center">
+  <img src="assets/readme-cover.svg" alt="Log Sampling Check cover" width="100%" />
+</p>
 
-## Spec sheet Overview
+![stack](https://img.shields.io/badge/stack-Python-4b5563?style=flat-square) ![python](https://img.shields.io/badge/python-3.11-2563eb?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square) ![ci](https://img.shields.io/badge/ci-GitHub%20Actions-dc2626?style=flat-square)
 
-Check log sampling plans for rare-error loss and missing audit streams. It solves review drift by turning plain-text plans into deterministic CI-friendly findings.
+Check log sampling plans for rare-error loss and missing audit streams.
 
-## Input Contract
+## The short version
 
-Accepts log sampling config. The reader supports plain text, JSON, JSONL, and CSV so the
-tool can fit into scripts, CI jobs, and review exports.
+`log-sampling-check` is intentionally small: feed it a file, get deterministic findings, and decide whether the result should block a merge or just guide cleanup.
 
-## CLI Walkthrough
+## Rule surface
+
+| Rule | Severity | What it catches |
+| --- | --- | --- |
+| `rare-errors-lost` | high | rare errors may be dropped |
+| `missing-audit` | medium | audit stream missing |
+| `low-sample` | low | sample rate is low |
+
+## Usage
 
 ```bash
 python -m pip install -e ".[dev]"
 log-sampling-check examples/sample.txt
 log-sampling-check examples/sample.txt --json --fail-on medium
-python -m log_sampling_check --help
 ```
 
-## Rule Surface
+## Useful defaults
 
-| Rule | Severity | Meaning |
-|---|---:|---|
-| `rare-errors-lost` | high | rare errors may be dropped |
-| `missing-audit` | medium | audit stream missing |
-| `low-sample` | low | sample rate is low |
+| Option | Reason |
+| --- | --- |
+| `--json` | machine-readable output for scripts |
+| `--fail-on medium` | stricter CI gate when warnings matter |
+| `--format auto` | let the reader detect text, CSV, JSON, or JSONL |
 
-## Validation Notes
+## Local checks
 
 ```bash
+python -m pip install -e ".[dev]"
 ruff check .
 pytest
 python -m log_sampling_check --help
 ```
-
-Example risky input:
-
-```text
-sample_rate 1% audit none rare_errors lost
-```
-
-Architecture: `cli.py` handles arguments, `core.py` reads and evaluates records, and
-`rules.py` keeps the project-specific policy explicit.
-
-License: MIT.
